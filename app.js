@@ -67,8 +67,11 @@ const launchArt = $("launch-art");
 const launchReplay = $("launch-replay");
 const page = document.querySelector("main");
 const header = document.querySelector("header");
-const launchFrames = new Image();
-launchFrames.src = "dicho-stage-frames.webp";
+const launchFrames = [1, 2, 3, 4].map(index => {
+  const image = new Image();
+  image.src = "dicho-sharp-" + index + ".webp";
+  return image;
+});
 let launchTimer;
 let closeTimer;
 let loadingIntro = false;
@@ -89,7 +92,7 @@ async function playLaunchIntro() {
   if (loadingIntro || !launchOverlay.hidden) return;
   loadingIntro = true;
   try {
-    await launchFrames.decode();
+    await Promise.all(launchFrames.map(image => image.decode()));
   } catch {
     return;
   } finally {

@@ -16,8 +16,8 @@
 .launch-art{
   width:min(96vw,82dvh,700px);
   aspect-ratio:17/14;
-  background-image:url("dicho-stage-frames.webp");
-  background-size:500% 900%;
+  background-image:url("dicho-sharp-1.webp");
+  background-size:300% 400%;
 }
 .launch.playing .launch-art{animation:launch-flip 2.65s step-end forwards}
 .launch-replay{border:0;background:transparent;padding:0;text-align:center}
@@ -37,52 +37,45 @@
 @keyframes launch-out{to{opacity:0}}
 
 @keyframes launch-flip {
-  0.00000% { background-position: 0% 0.0%; }
-  1.68889% { background-position: 25% 0.0%; }
-  3.37777% { background-position: 50% 0.0%; }
-  5.06667% { background-position: 75% 0.0%; }
-  6.75556% { background-position: 100% 0.0%; }
-  8.44444% { background-position: 0% 12.5%; }
-  10.13333% { background-position: 25% 12.5%; }
-  11.82223% { background-position: 50% 12.5%; }
-  13.51111% { background-position: 75% 12.5%; }
-  15.20000% { background-position: 100% 12.5%; }
-  16.88889% { background-position: 0% 25.0%; }
-  18.57777% { background-position: 25% 25.0%; }
-  20.26667% { background-position: 50% 25.0%; }
-  21.95556% { background-position: 75% 25.0%; }
-  23.64444% { background-position: 100% 25.0%; }
-  25.33333% { background-position: 0% 37.5%; }
-  27.02223% { background-position: 25% 37.5%; }
-  28.71111% { background-position: 50% 37.5%; }
-  30.40000% { background-position: 75% 37.5%; }
-  32.08889% { background-position: 100% 37.5%; }
-  33.77777% { background-position: 0% 50.0%; }
-  35.46667% { background-position: 25% 50.0%; }
-  37.15556% { background-position: 50% 50.0%; }
-  38.84444% { background-position: 75% 50.0%; }
-  40.53333% { background-position: 100% 50.0%; }
-  42.22223% { background-position: 0% 62.5%; }
-  43.91111% { background-position: 25% 62.5%; }
-  45.60000% { background-position: 50% 62.5%; }
-  47.28889% { background-position: 75% 62.5%; }
-  48.97777% { background-position: 100% 62.5%; }
-  50.66667% { background-position: 0% 75.0%; }
-  52.35556% { background-position: 25% 75.0%; }
-  54.04444% { background-position: 50% 75.0%; }
-  55.73333% { background-position: 75% 75.0%; }
-  57.42223% { background-position: 100% 75.0%; }
-  59.11111% { background-position: 0% 87.5%; }
-  60.80000% { background-position: 25% 87.5%; }
-  62.48889% { background-position: 50% 87.5%; }
-  64.17777% { background-position: 75% 87.5%; }
-  65.86667% { background-position: 100% 87.5%; }
-  67.55556% { background-position: 0% 100.0%; }
-  69.24444% { background-position: 25% 100.0%; }
-  70.93333% { background-position: 50% 100.0%; }
-  72.62223% { background-position: 75% 100.0%; }
-  74.31111% { background-position: 100% 100.0%; }
-  100% { background-position: 100% 100%; }
+  0.00000% { background-image:url("dicho-sharp-1.webp"); background-size:300% 400%; background-position:0% 0%; }
+  1.68889% { background-image:url("dicho-sharp-1.webp"); background-size:300% 400%; background-position:50% 0%; }
+  3.37778% { background-image:url("dicho-sharp-1.webp"); background-size:300% 400%; background-position:100% 0%; }
+  5.06667% { background-image:url("dicho-sharp-1.webp"); background-size:300% 400%; background-position:0% 33.3333%; }
+  6.75556% { background-image:url("dicho-sharp-1.webp"); background-size:300% 400%; background-position:50% 33.3333%; }
+  8.44444% { background-image:url("dicho-sharp-1.webp"); background-size:300% 400%; background-position:100% 33.3333%; }
+  10.13333% { background-image:url("dicho-sharp-1.webp"); background-size:300% 400%; background-position:0% 66.6667%; }
+  11.82222% { background-image:url("dicho-sharp-1.webp"); background-size:300% 400%; background-position:50% 66.6667%; }
+  13.51111% { background-image:url("dicho-sharp-1.webp"); background-size:300% 400%; background-position:100% 66.6667%; }
+  15.20000% { background-image:url("dicho-sharp-1.webp"); background-size:300% 400%; background-position:0% 100%; }
+  16.88889% { background-image:url("dicho-sharp-1.webp"); background-size:300% 400%; background-position:50% 100%; }
+  18.57778% { background-image:url("dicho-sharp-1.webp"); background-size:300% 400%; background-position:100% 100%; }
+  20.26667% { background-image:url("dicho-sharp-2.webp"); background-size:300% 400%; background-position:0% 0%; }
+  21.95556% { background-image:url("dicho-sharp-2.webp"); background-size:300% 400%; background-position:50% 0%; }
+  23.64444% { background-image:url("dicho-sharp-2.webp"); background-size:300% 400%; background-position:100% 0%; }
+  25.33333% { background-image:url("dicho-sharp-2.webp"); background-size:300% 400%; background-position:0% 33.3333%; }
+  27.02222% { background-image:url("dicho-sharp-2.webp"); background-size:300% 400%; background-position:50% 33.3333%; }
+  28.71111% { background-image:url("dicho-sharp-2.webp"); background-size:300% 400%; background-position:100% 33.3333%; }
+  30.40000% { background-image:url("dicho-sharp-2.webp"); background-size:300% 400%; background-position:0% 66.6667%; }
+  32.08889% { background-image:url("dicho-sharp-2.webp"); background-size:300% 400%; background-position:50% 66.6667%; }
+  33.77778% { background-image:url("dicho-sharp-2.webp"); background-size:300% 400%; background-position:100% 66.6667%; }
+  35.46667% { background-image:url("dicho-sharp-2.webp"); background-size:300% 400%; background-position:0% 100%; }
+  37.15556% { background-image:url("dicho-sharp-2.webp"); background-size:300% 400%; background-position:50% 100%; }
+  38.84444% { background-image:url("dicho-sharp-2.webp"); background-size:300% 400%; background-position:100% 100%; }
+  40.53333% { background-image:url("dicho-sharp-3.webp"); background-size:300% 400%; background-position:0% 0%; }
+  42.22222% { background-image:url("dicho-sharp-3.webp"); background-size:300% 400%; background-position:50% 0%; }
+  43.91111% { background-image:url("dicho-sharp-3.webp"); background-size:300% 400%; background-position:100% 0%; }
+  45.60000% { background-image:url("dicho-sharp-3.webp"); background-size:300% 400%; background-position:0% 33.3333%; }
+  47.28889% { background-image:url("dicho-sharp-3.webp"); background-size:300% 400%; background-position:50% 33.3333%; }
+  48.97778% { background-image:url("dicho-sharp-3.webp"); background-size:300% 400%; background-position:100% 33.3333%; }
+  50.66667% { background-image:url("dicho-sharp-3.webp"); background-size:300% 400%; background-position:0% 66.6667%; }
+  52.35556% { background-image:url("dicho-sharp-3.webp"); background-size:300% 400%; background-position:50% 66.6667%; }
+  54.04444% { background-image:url("dicho-sharp-3.webp"); background-size:300% 400%; background-position:100% 66.6667%; }
+  55.73333% { background-image:url("dicho-sharp-3.webp"); background-size:300% 400%; background-position:0% 100%; }
+  57.42222% { background-image:url("dicho-sharp-3.webp"); background-size:300% 400%; background-position:50% 100%; }
+  59.11111% { background-image:url("dicho-sharp-3.webp"); background-size:300% 400%; background-position:100% 100%; }
+  60.80000% { background-image:url("dicho-sharp-4.webp"); background-size:200% 100%; background-position:0% 0%; }
+  62.48889% { background-image:url("dicho-sharp-4.webp"); background-size:200% 100%; background-position:100% 0%; }
+  100% { background-image:url("dicho-sharp-4.webp"); background-size:200% 100%; background-position:100% 0%; }
 }
 @media(prefers-reduced-motion:reduce){
   .launch.playing .launch-art{animation:launch-flip 2.65s step-end forwards!important}
@@ -127,8 +120,9 @@
 .launch-orbit::after{inset:12%;border-color:#f8c69642}
 .launch-art{
   position:absolute;
-  inset:0;
-  width:100%;
+  inset:auto;
+  width:70.588%;
+  aspect-ratio:1;
   filter:drop-shadow(0 26px 32px #140604a8);
 }
 .launch-wordmark{
