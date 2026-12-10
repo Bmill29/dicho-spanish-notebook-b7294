@@ -68,7 +68,7 @@ const launchReplay = $("launch-replay");
 const page = document.querySelector("main");
 const header = document.querySelector("header");
 const launchFrames = new Image();
-launchFrames.src = "dicho-launch-frames.webp";
+launchFrames.src = "dicho-stage-frames.webp";
 let launchTimer;
 let closeTimer;
 let loadingIntro = false;
@@ -99,7 +99,7 @@ async function playLaunchIntro() {
   launchOverlay.hidden = false;
   launchOverlay.classList.add("playing");
   page.inert = header.inert = true;
-  launchTimer = setTimeout(closeLaunchIntro, 2200);
+  launchTimer = setTimeout(closeLaunchIntro, 3200);
 }
 
 launchArt.addEventListener("animationend", closeLaunchIntro);
