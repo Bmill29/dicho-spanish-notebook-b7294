@@ -62,40 +62,51 @@ function library(open){
 }
 $("translator").onclick=()=>library(false);$("saved").onclick=()=>library(true);show(examples[0]);
 
-function playLaunchIntro() {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+const launchOverlay = $("launch");
+const launchArt = $("launch-art");
+const launchReplay = $("launch-replay");
+const page = document.querySelector("main");
+const header = document.querySelector("header");
+const launchFrames = new Image();
+launchFrames.src = "dicho-launch-frames.webp";
+let launchTimer;
+let closeTimer;
+let loadingIntro = false;
 
-  const overlay = $("launch");
-  const video = $("launch-video");
-  const page = document.querySelector("main");
-  const header = document.querySelector("header");
-  const introKeys = new AbortController();
-  let closing = false;
-  const timeout = setTimeout(closeIntro, 2800);
-
-  function closeIntro() {
-    if (closing) return;
-    closing = true;
-    clearTimeout(timeout);
-    introKeys.abort();
-    video.pause();
-    overlay.classList.add("leaving");
-    page.inert = header.inert = false;
-    setTimeout(() => { overlay.hidden = true; }, 240);
-  }
-
-  $("launch-skip").addEventListener("click", closeIntro);
-  video.addEventListener("ended", closeIntro);
-  video.addEventListener("error", closeIntro);
-  document.addEventListener("keydown", event => {
-    if (event.key === "Escape") closeIntro();
-  }, { signal: introKeys.signal });
-
-
-  video.muted = true;
-  video.src = "dicho-launch.mp4";
-  overlay.hidden = false;
-  page.inert = header.inert = true;
-  video.play().catch(closeIntro);
+function closeLaunchIntro() {
+  if (launchOverlay.hidden || launchOverlay.classList.contains("leaving")) return;
+  clearTimeout(launchTimer);
+  launchOverlay.classList.add("leaving");
+  page.inert = header.inert = false;
+  if (document.activeElement === $("launch-skip")) launchReplay.focus();
+  closeTimer = setTimeout(() => {
+    launchOverlay.hidden = true;
+    launchOverlay.classList.remove("playing", "leaving");
+  }, 240);
 }
-playLaunchIntro();
+
+async function playLaunchIntro() {
+  if (loadingIntro || !launchOverlay.hidden) return;
+  loadingIntro = true;
+  try {
+    await launchFrames.decode();
+  } catch {
+    return;
+  } finally {
+    loadingIntro = false;
+  }
+  clearTimeout(closeTimer);
+  launchOverlay.hidden = false;
+  launchOverlay.classList.add("playing");
+  page.inert = header.inert = true;
+  launchTimer = setTimeout(closeLaunchIntro, 2200);
+}
+
+launchArt.addEventListener("animationend", closeLaunchIntro);
+$("launch-skip").addEventListener("click", closeLaunchIntro);
+launchReplay.addEventListener("click", playLaunchIntro);
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeLaunchIntro();
+});
+
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) playLaunchIntro();

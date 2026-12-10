@@ -13,7 +13,17 @@
   background:#faf9f6;
 }
 .launch[hidden]{display:none}
-.launch video{width:min(96vw,82dvh,700px);height:auto}
+.launch-art{
+  width:min(96vw,82dvh,700px);
+  aspect-ratio:17/14;
+  background-image:url("dicho-launch-frames.webp");
+  background-size:500% 900%;
+}
+.launch.playing .launch-art{animation:launch-flip 1.875s step-end forwards}
+.launch-replay{border:0;background:transparent;padding:0;text-align:center}
+.launch-replay img{width:100%;height:auto;display:block}
+.launch-replay span{font-size:12px}
+.launch-replay span{white-space:nowrap}
 .launch button{
   position:absolute;
   right:calc(18px + env(safe-area-inset-right));
@@ -25,3 +35,55 @@
 }
 .launch.leaving{animation:launch-out .24s ease-in forwards;pointer-events:none}
 @keyframes launch-out{to{opacity:0}}
+
+@keyframes launch-flip {
+  0.00000% { background-position: 0% 0.0%; }
+  2.22222% { background-position: 25% 0.0%; }
+  4.44444% { background-position: 50% 0.0%; }
+  6.66667% { background-position: 75% 0.0%; }
+  8.88889% { background-position: 100% 0.0%; }
+  11.11111% { background-position: 0% 12.5%; }
+  13.33333% { background-position: 25% 12.5%; }
+  15.55556% { background-position: 50% 12.5%; }
+  17.77778% { background-position: 75% 12.5%; }
+  20.00000% { background-position: 100% 12.5%; }
+  22.22222% { background-position: 0% 25.0%; }
+  24.44444% { background-position: 25% 25.0%; }
+  26.66667% { background-position: 50% 25.0%; }
+  28.88889% { background-position: 75% 25.0%; }
+  31.11111% { background-position: 100% 25.0%; }
+  33.33333% { background-position: 0% 37.5%; }
+  35.55556% { background-position: 25% 37.5%; }
+  37.77778% { background-position: 50% 37.5%; }
+  40.00000% { background-position: 75% 37.5%; }
+  42.22222% { background-position: 100% 37.5%; }
+  44.44444% { background-position: 0% 50.0%; }
+  46.66667% { background-position: 25% 50.0%; }
+  48.88889% { background-position: 50% 50.0%; }
+  51.11111% { background-position: 75% 50.0%; }
+  53.33333% { background-position: 100% 50.0%; }
+  55.55556% { background-position: 0% 62.5%; }
+  57.77778% { background-position: 25% 62.5%; }
+  60.00000% { background-position: 50% 62.5%; }
+  62.22222% { background-position: 75% 62.5%; }
+  64.44444% { background-position: 100% 62.5%; }
+  66.66667% { background-position: 0% 75.0%; }
+  68.88889% { background-position: 25% 75.0%; }
+  71.11111% { background-position: 50% 75.0%; }
+  73.33333% { background-position: 75% 75.0%; }
+  75.55556% { background-position: 100% 75.0%; }
+  77.77778% { background-position: 0% 87.5%; }
+  80.00000% { background-position: 25% 87.5%; }
+  82.22222% { background-position: 50% 87.5%; }
+  84.44444% { background-position: 75% 87.5%; }
+  86.66667% { background-position: 100% 87.5%; }
+  88.88889% { background-position: 0% 100.0%; }
+  91.11111% { background-position: 25% 100.0%; }
+  93.33333% { background-position: 50% 100.0%; }
+  95.55556% { background-position: 75% 100.0%; }
+  97.77778% { background-position: 100% 100.0%; }
+  100% { background-position: 100% 100%; }
+}
+@media(prefers-reduced-motion:reduce){
+  .launch.playing .launch-art{animation:launch-flip 1.875s step-end forwards!important}
+}
