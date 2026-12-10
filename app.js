@@ -20,6 +20,8 @@ function redraw(row){
     block.className="note"; title.textContent=term; p.textContent=meaning;block.append(title,p);$("notes").append(block);
   }
   for(const id of ["result","notes"]){const el=$(id);el.classList.remove("animate");void el.offsetWidth;el.classList.add("animate");}
+  document.querySelector(".notes").hidden = !row;
+  updateGrammar(row?.[1] || "");
   for(const id of ["listen","copy","save"]) $(id).disabled=!row;
   const isSaved=!!row && entries.some(x=>x[1]===row[1]);$("save").textContent=isSaved?"Saved":"Save";$("save").setAttribute("aria-pressed",String(isSaved));
   $("count").textContent=entries.length;
@@ -60,7 +62,69 @@ function library(open){
  if(!entries.length)$("items").textContent="Select Save below a translation to keep it here.";
  entries.forEach(row=>{const div=document.createElement("div"),button=document.createElement("button"),title=document.createElement("strong"),p=document.createElement("p");div.className="entry";button.textContent="Review";button.onclick=()=>{library(false);show(row);};title.textContent=row[1];p.textContent=row[0];div.append(button,title,p);$("items").append(div);});
 }
-$("translator").onclick=()=>library(false);$("saved").onclick=()=>library(true);show(examples[0]);
+$("translator").onclick=()=>library(false);$("saved").onclick=()=>library(true);
+
+let activeTopic = "all";
+let grammarNotes = [];
+const topicButtons = Object.entries({ all: "All topics", ...grammarTopics }).map(([topic, label]) => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = label;
+  button.addEventListener("click", () => {
+    activeTopic = topic;
+    renderGrammar();
+  });
+  $("topics").append(button);
+  return { topic, button };
+});
+
+function renderGrammar() {
+  for (const { topic, button } of topicButtons) {
+    button.setAttribute("aria-pressed", String(topic === activeTopic));
+  }
+  const results = $("grammar-results");
+  const visibleNotes = grammarNotes.filter(note => activeTopic === "all" || note.topic === activeTopic);
+  results.replaceChildren();
+  if (!visibleNotes.length) {
+    const empty = document.createElement("p");
+    empty.className = "grammar-empty";
+    empty.textContent = grammarNotes.length
+      ? "No examples matched this topic. Choose All topics to see what this sentence covers."
+      : "No grammar examples matched this sentence. Try Breakdown for its meaning, or translate another sentence.";
+    results.append(empty);
+    return;
+  }
+  for (const { topic, phrase, explanation } of visibleNotes) {
+    const block = document.createElement("article");
+    const category = document.createElement("small");
+    const heading = document.createElement("h3");
+    const detail = document.createElement("p");
+    block.className = "grammar-note";
+    category.textContent = grammarTopics[topic];
+    heading.lang = "es";
+    heading.textContent = phrase;
+    detail.textContent = explanation;
+    block.append(category, heading, detail);
+    results.append(block);
+  }
+}
+
+function updateGrammar(spanish) {
+  grammarNotes = findGrammarNotes(spanish);
+  if (!$("grammar-panel").hidden) renderGrammar();
+}
+
+function showGrammar(open) {
+  $("grammar-view").setAttribute("aria-pressed", String(open));
+  $("breakdown-view").setAttribute("aria-pressed", String(!open));
+  $("notes").hidden = open;
+  $("grammar-panel").hidden = !open;
+  if (open) renderGrammar();
+}
+
+$("breakdown-view").onclick = () => showGrammar(false);
+$("grammar-view").onclick = () => showGrammar(true);
+show(examples[0]);
 
 const launchOverlay = $("launch");
 const launchArt = $("launch-art");

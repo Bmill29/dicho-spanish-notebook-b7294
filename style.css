@@ -79,7 +79,7 @@ textarea::placeholder { color: #686e64; }
 #notice:not(:empty) { margin-top: 12px; }
 
 .notes, #library { margin: 26px 0 36px; padding: 24px 27px; border: 1px solid var(--line); border-radius: 20px; background: #fcfbf7; }
-.notes:has(#notes:empty) { display: none; }
+
 #notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 208px), 1fr)); gap: 14px 25px; margin-top: 16px; }
 .note { padding-top: 13px; border-top: 1px solid #e2e4da; overflow-wrap: anywhere; }
 .note strong { color: var(--moss); font: 600 20px/1.25 var(--serif); }
@@ -262,4 +262,72 @@ textarea::placeholder { color: #686e64; }
   .launch.playing::before{animation:launch-light 2.65s ease-out both!important}
   .launch.playing .launch-orbit{animation:launch-orbit 2.65s cubic-bezier(.2,.65,.22,1) both!important}
   .launch.playing .launch-wordmark{animation:launch-wordmark 2.65s cubic-bezier(.19,1,.22,1) both!important}
+}
+.notes-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.notes-views, #topics {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.notes-views {
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #f2f1eb;
+}
+.notes-views button, #topics button {
+  min-height: 38px;
+  padding: 5px 10px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--secondary);
+  font-size: 14px;
+  font-weight: 650;
+}
+.notes-views button[aria-pressed="true"] {
+  background: #fffefa;
+  border-color: #e5e2d8;
+  color: var(--ink);
+  box-shadow: 0 1px 2px #2420180f;
+}
+#topics { margin: 17px 0 15px; }
+#topics button {
+  border-color: var(--line);
+  border-radius: 999px;
+  background: #fcfbf7;
+}
+#topics button:hover { border-color: #9aa798; }
+#topics button[aria-pressed="true"] {
+  border-color: #a1b9a6;
+  background: #e2ece1;
+  color: var(--moss);
+}
+#grammar-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+  gap: 14px 25px;
+}
+.grammar-note {
+  padding-top: 13px;
+  border-top: 1px solid #e2e4da;
+  overflow-wrap: anywhere;
+}
+.grammar-note small { font-size: 12px; color: var(--secondary); }
+.grammar-note h3 {
+  margin: 4px 0 5px;
+  color: var(--moss);
+  font: 600 20px/1.25 var(--serif);
+}
+.grammar-note p, .grammar-empty { margin: 0; color: var(--secondary); font-size: 15px; }
+.grammar-empty { grid-column: 1/-1; padding: 10px 0; }
+@media (pointer: coarse) {
+  .notes-views button, #topics button { min-height: 44px; }
 }

@@ -10,8 +10,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Dicho">
   <title>Dicho · Spanish translator</title>
-  <link rel="stylesheet" href="style.css?v=6">
-  <script src="app.js?v=6" defer></script>
+  <link rel="stylesheet" href="style.css?v=7">
+  <script src="grammar.js" defer></script>
+  <script src="app.js?v=7" defer></script>
 </head>
 <body>
   <section id="launch" class="launch" aria-label="Dicho opening animation" hidden>
@@ -70,9 +71,19 @@
         </div>
       </div>
       <div id="notice" role="status"></div>
-      <section class="notes" aria-labelledby="notes-heading">
-        <h2 id="notes-heading">Sentence breakdown</h2>
+      <section class="notes" aria-labelledby="notes-heading" hidden>
+        <div class="notes-header">
+          <h2 id="notes-heading">Sentence breakdown</h2>
+          <div class="notes-views" role="group" aria-label="Explanation view">
+            <button id="breakdown-view" aria-controls="notes" aria-pressed="true">Breakdown</button>
+            <button id="grammar-view" aria-controls="grammar-panel" aria-pressed="false">Tell me why</button>
+          </div>
+        </div>
         <div id="notes"></div>
+        <div id="grammar-panel" hidden>
+          <div id="topics" role="group" aria-label="Filter by grammar topic"></div>
+          <div id="grammar-results" aria-live="polite"></div>
+        </div>
       </section>
     </section>
     <section id="library" hidden>
