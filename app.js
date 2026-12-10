@@ -21,10 +21,10 @@ function redraw(row){
   }
   for(const id of ["result","notes"]){const el=$(id);el.classList.remove("animate");void el.offsetWidth;el.classList.add("animate");}
   for(const id of ["listen","copy","save"]) $(id).disabled=!row;
-  const isSaved=!!row && entries.some(x=>x[1]===row[1]);$("save").textContent=isSaved?"♥":"♡";$("save").setAttribute("aria-pressed",String(isSaved));
+  const isSaved=!!row && entries.some(x=>x[1]===row[1]);$("save").textContent=isSaved?"Saved":"Save";$("save").setAttribute("aria-pressed",String(isSaved));
   $("count").textContent=entries.length;
 }
-function edited(){version++;$("go").disabled=!$("input").value.trim();$("go").lastChild.textContent=" Translate";$("length").textContent=$("input").value.length+" / 500";redraw(null);message("");}
+function edited(){version++;$("go").disabled=!$("input").value.trim();$("go").querySelector(".translate-label").textContent="Translate";$("length").textContent=$("input").value.length+" / 500";redraw(null);message("");}
 function show(row){$("input").value=row[0];edited();redraw(row);}
 $("input").oninput=edited;
 $("example").onclick=()=>{show(examples[nextExample]);nextExample=(nextExample+1)%examples.length;};
@@ -36,7 +36,7 @@ async function translate(){
  const src=$("input").value.trim();if(!src)return;
  const known=examples.find(row=>key(row[0])===key(src));if(known){redraw(known);message("");return;}
  const id=++version;const simple=swaps.reduce((s,[pattern,to])=>s.replace(pattern,to),src);
- $("go").disabled=true;$("go").lastChild.textContent=" Translating…";message("");
+ $("go").disabled=true;$("go").querySelector(".translate-label").textContent="Translating…";message("");
  try{
  const url=new URL("https://translate.googleapis.com/translate_a/single");url.search=new URLSearchParams({client:"gtx",sl:"en",tl:"es",dt:"t",q:simple});
  const res=await fetch(url,{signal:AbortSignal.timeout(12000)});if(!res.ok)throw Error();
@@ -48,7 +48,7 @@ async function translate(){
  if(simple!==src)notes.push(["Simpler wording","The English was shortened to “"+simple+"” before translation."]);
  redraw([src,spanish,notes]);message("Automatic translation · Advanced wording may remain.");
  }catch{if(id===version)message("Translation service unavailable. Try again, or choose an example to practice offline.");}
- finally{if(id===version){$("go").disabled=false;$("go").lastChild.textContent=" Translate";}}
+ finally{if(id===version){$("go").disabled=false;$("go").querySelector(".translate-label").textContent="Translate";}}
 }
 $("go").onclick=translate;$("input").onkeydown=e=>{if((e.metaKey||e.ctrlKey)&&e.key==="Enter")translate();};
 $("listen").onclick=()=>{if(!window.speechSynthesis){message("Pronunciation is unavailable in this browser.");return;}speechSynthesis.cancel();const voice=new SpeechSynthesisUtterance(current[1]);voice.lang="es-ES";voice.rate=.85;voice.onerror=()=>message("Audio unavailable on this device.");speechSynthesis.speak(voice);};
@@ -57,7 +57,7 @@ function persist(){try{localStorage.setItem("dicho-phrases",JSON.stringify(entri
 $("save").onclick=()=>{const found=entries.some(x=>x[1]===current[1]);entries=found?entries.filter(x=>x[1]!==current[1]):[current,...entries];message(found?"Phrase removed.":"Phrase saved on this device.");persist();};
 function library(open){
  $("work").hidden=open;$("library").hidden=!open;$("translator").setAttribute("aria-pressed",String(!open));$("saved").setAttribute("aria-pressed",String(open));$("items").replaceChildren();
- if(!entries.length)$("items").textContent="Use the heart beside a translation to save it here.";
+ if(!entries.length)$("items").textContent="Select Save below a translation to keep it here.";
  entries.forEach(row=>{const div=document.createElement("div"),button=document.createElement("button"),title=document.createElement("strong"),p=document.createElement("p");div.className="entry";button.textContent="Review";button.onclick=()=>{library(false);show(row);};title.textContent=row[1];p.textContent=row[0];div.append(button,title,p);$("items").append(div);});
 }
 $("translator").onclick=()=>library(false);$("saved").onclick=()=>library(true);show(examples[0]);
