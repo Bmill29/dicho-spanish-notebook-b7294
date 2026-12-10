@@ -3,3 +3,25 @@
 .intro-mark{display:block;width:178px;flex-shrink:0}
 .intro-mark img{display:block;width:100%;height:auto}
 @media(max-width:670px){.intro{position:relative}.intro-mark{position:absolute;top:8px;right:-6px;width:66px}}
+.intro-mark{height:auto}
+.launch{
+  position:fixed;
+  inset:0;
+  z-index:10;
+  display:grid;
+  place-items:center;
+  background:#faf9f6;
+}
+.launch[hidden]{display:none}
+.launch video{width:min(96vw,82dvh,700px);height:auto}
+.launch button{
+  position:absolute;
+  right:calc(18px + env(safe-area-inset-right));
+  bottom:calc(18px + env(safe-area-inset-bottom));
+  padding:10px 16px;
+  border:1px solid #d5d5cc;
+  border-radius:9px;
+  background:#fffefa;
+}
+.launch.leaving{animation:launch-out .24s ease-in forwards;pointer-events:none}
+@keyframes launch-out{to{opacity:0}}

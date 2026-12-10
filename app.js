@@ -61,3 +61,41 @@ function library(open){
  entries.forEach(row=>{const div=document.createElement("div"),button=document.createElement("button"),title=document.createElement("strong"),p=document.createElement("p");div.className="entry";button.textContent="Review";button.onclick=()=>{library(false);show(row);};title.textContent=row[1];p.textContent=row[0];div.append(button,title,p);$("items").append(div);});
 }
 $("translator").onclick=()=>library(false);$("saved").onclick=()=>library(true);show(examples[0]);
+
+function playLaunchIntro() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const overlay = $("launch");
+  const video = $("launch-video");
+  const page = document.querySelector("main");
+  const header = document.querySelector("header");
+  const introKeys = new AbortController();
+  let closing = false;
+  const timeout = setTimeout(closeIntro, 2800);
+
+  function closeIntro() {
+    if (closing) return;
+    closing = true;
+    clearTimeout(timeout);
+    introKeys.abort();
+    video.pause();
+    overlay.classList.add("leaving");
+    page.inert = header.inert = false;
+    setTimeout(() => { overlay.hidden = true; }, 240);
+  }
+
+  $("launch-skip").addEventListener("click", closeIntro);
+  video.addEventListener("ended", closeIntro);
+  video.addEventListener("error", closeIntro);
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeIntro();
+  }, { signal: introKeys.signal });
+
+
+  video.muted = true;
+  video.src = "dicho-launch.mp4";
+  overlay.hidden = false;
+  page.inert = header.inert = true;
+  video.play().catch(closeIntro);
+}
+playLaunchIntro();
