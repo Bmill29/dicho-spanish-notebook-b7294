@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "Dicho · Spanish translator",
+  "short_name": "Dicho",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf9f6",
+  "theme_color": "#faf9f6",
+  "icons": [
+    {"src":"dicho-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"dicho-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+    {"src":"dicho-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ]
+}
